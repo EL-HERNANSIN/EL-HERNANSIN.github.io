@@ -6,25 +6,35 @@
 <title>Aprendizaje Masivo</title>
 <meta name="description" content="Planes de estudio por rubro con avance diario, como una libreta de tareas. Incluye un plan de 30 días de software y datos con cursos gratis en México.">
 <style id="css">
-:root{--bg:#eef3ea;--ink:#173126;--line:#b9ccbf;--acc:#1f5fbf;--soft:#dde8dc;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12211a;--ink:#e3efe5;--line:#34503f;--acc:#8ab6ff;--soft:#1d3027;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#12211a;--ink:#e3efe5;--line:#34503f;--acc:#8ab6ff;--soft:#1d3027;color-scheme:dark}
+:root{--bg:#f6f4ff;--ink:#1c1647;--line:#cfc8f5;--acc:#4b32e0;--soft:#e9e5ff;--done:#ffefaa;--hero:#4b32e0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14112b;--ink:#eeebff;--line:#3a3372;--acc:#a99bff;--soft:#221d47;--done:#4a3d12;--hero:#2f1fa8;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#14112b;--ink:#eeebff;--line:#3a3372;--acc:#a99bff;--soft:#221d47;--done:#4a3d12;--hero:#2f1fa8;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-#app{max-width:42rem;margin:auto;padding:1.25rem}
-h1,h2{font-family:Bitter,Georgia,serif;line-height:1.2;margin:.8em 0 .4em}
+#app{max-width:44rem;margin:auto;padding:1rem}
+h1,h2{font-family:Bitter,Georgia,serif;line-height:1.15;margin:.8em 0 .4em}
+header{background:var(--hero);color:#fff;border-radius:18px;padding:1.5rem 1.2rem 1rem;box-shadow:6px 6px 0 #ffd23f}
+header h1{margin:0;font-size:clamp(2rem,9vw,3.2rem)}
+header p{margin:.4rem 0 1rem;font-size:1.15rem;font-weight:600;color:#ffd23f}
 a{color:var(--acc)}
-.tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
-button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:6px;padding:.4rem .8rem;cursor:pointer}
-button.on{background:var(--ink);color:var(--bg)}
-progress{width:100%;accent-color:var(--acc)}
-ol{list-style:none;padding:0;border-top:2px solid var(--ink)}
-li{display:flex;gap:.7rem;align-items:flex-start;padding:.6rem 0;border-bottom:1px solid var(--line)}
-li b{width:1.8rem;text-align:right;border-right:3px double var(--line);padding-right:.3rem}
-li input{width:1.3rem;height:1.3rem;margin-top:.1rem;accent-color:var(--acc)}
-li label{flex:1}
-.ed{background:var(--soft);padding:1rem;border-radius:8px}
-.ed input,.ed textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.5rem;margin:.2rem 0 .8rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
+button{font:inherit;font-weight:600;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:99px;padding:.4rem 1rem;cursor:pointer}
+button.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+header button{color:#fff;border-color:#fff9}
+header button.on{background:#ffd23f;border-color:#ffd23f;color:#1c1647}
+:focus-visible{outline:3px solid #ff7a1a;outline-offset:2px}
+progress{width:100%;height:1.1rem;appearance:none;border:0;border-radius:99px;overflow:hidden;background:var(--soft)}
+progress::-webkit-progress-bar{background:var(--soft)}
+progress::-webkit-progress-value{background:#ff7a1a}
+progress::-moz-progress-bar{background:#ff7a1a}
+ol{list-style:none;padding:0}
+li{display:flex;gap:.7rem;align-items:flex-start;padding:.7rem;margin:.5rem 0;background:var(--soft);border-radius:12px}
+li:has(:checked){background:var(--done)}
+li b{flex:none;width:2rem;height:2rem;display:grid;place-items:center;border-radius:50%;background:var(--acc);color:var(--bg)}
+li input{width:1.4rem;height:1.4rem;accent-color:var(--acc)}
+li label{flex:1;overflow-wrap:anywhere}
+.ed{background:var(--soft);padding:1rem;border-radius:12px;margin-top:1rem}
+.ed input,.ed textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.5rem;margin:.2rem 0 .8rem}
 footer{font-size:.85rem;margin-top:2rem}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@700&display=swap">
@@ -113,13 +123,14 @@ function editor(){
 function render(statusOnly){
  if(statusOnly){const s=document.getElementById('st');if(s)s.textContent=msg;return}
  const [r,p]=current();
- app.replaceChildren(h('h1',{textContent:'Aprendizaje Masivo'}),h('p',{id:'st',role:'status',textContent:msg}));
- app.append(h('nav',{className:'tabs'},...data.rubros.map(x=>btn(x.n,()=>go(x.id),x===r))));
  const blank=()=>({id:uid(),t:'',n:'',d:[]});
- if(owner&&!ed)app.append(h('div',{className:'tabs'},
+ app.replaceChildren(h('header',{},h('h1',{textContent:'Aprendizaje Masivo'}),h('p',{textContent:'Aprende todas las carreras que quieras en 30 días'}),
+  h('nav',{className:'tabs'},...data.rubros.map(x=>btn(x.n,()=>go(x.id),x===r)),
+   owner&&!ed&&btn('+ Agregar rubro',()=>{ed={r:{id:'r'+uid(),n:''},p:blank()};render()}))),
+  h('p',{id:'st',role:'status',textContent:msg}));
+ if(owner&&!ed&&r)app.append(h('div',{className:'tabs'},
   p&&btn('Editar este plan',()=>{ed={r:{id:r.id,n:r.n},p:structuredClone(p)};render()}),
-  r&&btn('+ Plan',()=>{ed={r:{id:r.id,n:r.n},p:blank()};render()}),
-  btn('+ Rubro',()=>{ed={r:{id:'r'+uid(),n:''},p:blank()};render()})));
+  btn('+ Plan',()=>{ed={r:{id:r.id,n:r.n},p:blank()};render()})));
  if(ed){app.append(editor());return}
  if(!p){app.append(h('p',{textContent:'Todavía no hay planes.'}));return}
  if(r.p.length>1)app.append(h('nav',{className:'tabs'},...r.p.map(x=>btn(x.t,()=>go(r.id,x.id),x===p))));
