@@ -6,38 +6,55 @@
 <title>Aprendizaje Masivo</title>
 <meta name="description" content="Planes de estudio por rubro con avance diario, como una libreta de tareas. Incluye un plan de 30 días de software y datos con cursos gratis en México.">
 <style id="css">
-:root{--bg:#f6f4ff;--ink:#1c1647;--line:#cfc8f5;--acc:#4b32e0;--soft:#e9e5ff;--done:#ffefaa;--hero:#4b32e0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14112b;--ink:#eeebff;--line:#3a3372;--acc:#a99bff;--soft:#221d47;--done:#4a3d12;--hero:#2f1fa8;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#14112b;--ink:#eeebff;--line:#3a3372;--acc:#a99bff;--soft:#221d47;--done:#4a3d12;--hero:#2f1fa8;color-scheme:dark}
+:root{--bg:#f6f8fe;--card:#fff;--ink:#14213d;--line:#dde2f0;--acc:#1f4fd8;--done:#d9f6ec;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1426;--card:#18213a;--ink:#eef1fb;--line:#2c3858;--acc:#8fabff;--done:#133d34;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1426;--card:#18213a;--ink:#eef1fb;--line:#2c3858;--acc:#8fabff;--done:#133d34;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-#app{max-width:44rem;margin:auto;padding:1rem}
-h1,h2{font-family:Bitter,Georgia,serif;line-height:1.15;margin:.8em 0 .4em}
-header{background:var(--hero);color:#fff;border-radius:18px;padding:1.5rem 1.2rem 1rem;box-shadow:6px 6px 0 #ffd23f}
-header h1{margin:0;font-size:clamp(2rem,9vw,3.2rem)}
-header p{margin:.4rem 0 1rem;font-size:1.15rem;font-weight:600;color:#ffd23f}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif}
+#app{max-width:56rem;margin:auto;padding:0 1rem 2rem}
+h1,h2{line-height:1.2;margin:.8em 0 .4em}
 a{color:var(--acc)}
-.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
-button{font:inherit;font-weight:600;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:99px;padding:.4rem 1rem;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between;align-items:center;padding:.8rem 0;border-bottom:4px solid #ffc531;margin-bottom:1rem}
+.bar a{text-decoration:none;color:var(--ink);font-weight:800}
+.bar .logo{font-size:1.35rem}
+.bar nav a{display:inline-block;padding:.3rem .9rem;border-radius:99px}
+.bar nav a.on{background:var(--acc);color:var(--bg)}
+header{position:relative;overflow:hidden;background:#1f4fd8;color:#fff;border-radius:24px;padding:2.5rem 1.4rem}
+header::after{content:"";position:absolute;right:-4rem;top:-4rem;width:12rem;height:12rem;border-radius:50%;border:2.3rem solid #ffc531}
+header>*{position:relative;z-index:1}
+header h1{margin:0;font-size:clamp(1.9rem,7vw,3rem);max-width:18ch}
+header p{max-width:34rem;font-size:1.15rem}
+.cta{display:inline-block;background:#ffc531;color:#14213d;font-weight:800;padding:.7rem 1.5rem;border-radius:99px;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;margin:1.2rem 0}
+section,.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.2rem}
+section{border-top:8px solid #ff6b4a}
+section:nth-child(2){border-top-color:#0fa58f}
+section:nth-child(3){border-top-color:#7a4fe0}
+section h2{margin:0}
+button{font:inherit;font-weight:800;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:99px;padding:.45rem 1.1rem;cursor:pointer}
 button.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}
-header button{color:#fff;border-color:#fff9}
-header button.on{background:#ffd23f;border-color:#ffd23f;color:#1c1647}
-:focus-visible{outline:3px solid #ff7a1a;outline-offset:2px}
-progress{width:100%;height:1.1rem;appearance:none;border:0;border-radius:99px;overflow:hidden;background:var(--soft)}
-progress::-webkit-progress-bar{background:var(--soft)}
-progress::-webkit-progress-value{background:#ff7a1a}
-progress::-moz-progress-bar{background:#ff7a1a}
+.card{display:flex;flex-direction:column;gap:.3rem;text-align:left;border-radius:18px;padding:1rem}
+.card i{font-style:normal;font-size:2.5rem;text-align:center;padding:1rem;border-radius:12px;background:#0fa58f;color:#fff}
+.card:nth-child(3n+2) i{background:#e8553a}
+.card:nth-child(3n) i{background:#7a4fe0}
+.card b{font-size:1.2rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
+:focus-visible{outline:3px solid #ff6b4a;outline-offset:2px}
+progress{width:100%;height:1.1rem;appearance:none;border:0;border-radius:99px;overflow:hidden;background:var(--line)}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:#0fa58f}
+progress::-moz-progress-bar{background:#0fa58f}
 ol{list-style:none;padding:0}
-li{display:flex;gap:.7rem;align-items:flex-start;padding:.7rem;margin:.5rem 0;background:var(--soft);border-radius:12px}
+li{display:flex;gap:.7rem;align-items:flex-start;padding:.8rem;margin:.5rem 0;background:var(--card);border:1px solid var(--line);border-radius:14px}
 li:has(:checked){background:var(--done)}
 li b{flex:none;width:2rem;height:2rem;display:grid;place-items:center;border-radius:50%;background:var(--acc);color:var(--bg)}
 li input{width:1.4rem;height:1.4rem;accent-color:var(--acc)}
 li label{flex:1;overflow-wrap:anywhere}
-.ed{background:var(--soft);padding:1rem;border-radius:12px;margin-top:1rem}
+.ed{background:var(--card);border:1px solid var(--line);padding:1rem;border-radius:14px;margin-top:1rem}
 .ed input,.ed textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.5rem;margin:.2rem 0 .8rem}
 footer{font-size:.85rem;margin-top:2rem}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;800&display=swap">
 </head>
 <body>
 <div id="app"></div>
@@ -84,7 +101,7 @@ const btn=(t,f,on)=>h('button',{type:'button',textContent:t,onclick:f,className:
 const uid=()=>'i'+Date.now().toString(36);
 function doc(d){
  const head=['meta[charset]','meta[name=viewport]','title','meta[name="description"]'].map(s=>document.querySelector(s)?.outerHTML||'').join('');
- return '<!doctype html><html lang="es-MX"><head>'+head+'<style id="css">'+document.getElementById('css').textContent+'</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@700&display=swap"></head><body><div id="app"></div><script type="application/json" id="data">'+JSON.stringify(d).replace(/</g,'\\u003c')+'<\/script><script id="js">'+document.getElementById('js').textContent+'<\/script></body></html>';
+ return '<!doctype html><html lang="es-MX"><head>'+head+'<style id="css">'+document.getElementById('css').textContent+'</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;800&display=swap"></head><body><div id="app"></div><script type="application/json" id="data">'+JSON.stringify(d).replace(/</g,'\\u003c')+'<\/script><script id="js">'+document.getElementById('js').textContent+'<\/script></body></html>';
 }
 function publish(d){
  const a=h('a',{href:URL.createObjectURL(new Blob([doc(d)],{type:'text/html'})),download:'index.html'});
@@ -95,7 +112,7 @@ function current(){
  const r=data.rubros.find(x=>x.id===sel.r)||data.rubros[0];
  return [r,r&&(r.p.find(x=>x.id===sel.p)||r.p[0])];
 }
-function go(r,p){sel={r,p};ed=null;msg='';save('am_sel',sel);render()}
+function go(r,p){sel={r,p};ed=null;msg='';save('am_sel',sel);location.hash==='#plan'?render():location.hash='plan'}
 function editor(){
  const field=(label,v,rows)=>{const i=h(rows?'textarea':'input',{value:v});if(rows)i.rows=rows;return [h('label',{},label,i),i]};
  const [a,rn]=field('Rubro',ed.r.n),[b,pt]=field('Nombre del plan',ed.p.t),[c,pn]=field('Descripción',ed.p.n),[d,pd]=field('Un día por renglón. Para agregar enlace: tarea | https://…',ed.p.d.join('\n'),12);
@@ -120,35 +137,47 @@ function editor(){
    sel={r:r.id,p:ed.p.id};save('am_sel',sel);publish(D);
   },true),btn('Cancelar',()=>{ed=null;msg='';render()}),del));
 }
-function render(statusOnly){
- if(statusOnly){const s=document.getElementById('st');if(s)s.textContent=msg;return}
- const [r,p]=current();
+function render(){
+ const [r,p]=current(), v=location.hash.slice(1);
  const blank=()=>({id:uid(),t:'',n:'',d:[]});
- app.replaceChildren(h('header',{},h('h1',{textContent:'Aprendizaje Masivo'}),h('p',{textContent:'Aprende todas las carreras que quieras en 30 días'}),
-  h('nav',{className:'tabs'},...data.rubros.map(x=>btn(x.n,()=>go(x.id),x===r)),
-   owner&&!ed&&btn('+ Agregar rubro',()=>{ed={r:{id:'r'+uid(),n:''},p:blank()};render()}))),
-  h('p',{id:'st',role:'status',textContent:msg}));
- if(owner&&!ed&&r)app.append(h('div',{className:'tabs'},
-  p&&btn('Editar este plan',()=>{ed={r:{id:r.id,n:r.n},p:structuredClone(p)};render()}),
+ const nav=(t,to)=>h('a',{href:'#'+to,textContent:t,className:v===to?'on':''});
+ const show=(...x)=>app.append(...x);
+ app.replaceChildren(h('div',{className:'bar'},h('a',{href:'#',className:'logo',textContent:'Aprendizaje Masivo'}),h('nav',{},nav('Inicio',''),nav('Rubros','rubros'))),
+  h('p',{role:'status',textContent:msg}));
+ if(ed){show(editor());return}
+ if(v==='rubros'){
+  show(h('h2',{textContent:'Elige un rubro'}));
+  if(owner)show(btn('+ Agregar rubro',()=>{ed={r:{id:'r'+uid(),n:''},p:blank()};render()},true));
+  show(h('div',{className:'grid'},...data.rubros.map(x=>h('button',{type:'button',className:'card',onclick:()=>go(x.id)},
+   h('i',{textContent:x.n.charAt(0)}),h('b',{textContent:x.n}),h('span',{textContent:x.p.length+(x.p.length===1?' plan':' planes')})))));
+  return;
+ }
+ if(v!=='plan'||!p){
+  show(h('header',{},h('h1',{textContent:'Aprende todas las carreras que quieras en 30 días'}),
+    h('p',{textContent:'Hoy aprendes algo útil, en un mes lo conviertes en proyecto y con el tiempo construyes tu futuro.'}),
+    h('a',{href:'#rubros',className:'cta',textContent:'Ver rubros'})),
+   h('div',{className:'grid'},...[['Corto plazo','Cada día, una habilidad que puedes usar.'],['Mediano plazo','En 30 días, un proyecto que puedes enseñar.'],['Largo plazo','Rubro tras rubro, sumas conocimientos a tu carrera.']].map(([a,b])=>h('section',{},h('h2',{textContent:a}),h('p',{textContent:b})))));
+  return;
+ }
+ show(h('a',{href:'#rubros',textContent:'← Todos los rubros'}),h('h2',{textContent:p.t}),h('p',{textContent:p.n}));
+ if(owner)show(h('div',{className:'tabs'},
+  btn('Editar este plan',()=>{ed={r:{id:r.id,n:r.n},p:structuredClone(p)};render()}),
   btn('+ Plan',()=>{ed={r:{id:r.id,n:r.n},p:blank()};render()})));
- if(ed){app.append(editor());return}
- if(!p){app.append(h('p',{textContent:'Todavía no hay planes.'}));return}
- if(r.p.length>1)app.append(h('nav',{className:'tabs'},...r.p.map(x=>btn(x.t,()=>go(r.id,x.id),x===p))));
+ if(r.p.length>1)show(h('nav',{className:'tabs'},...r.p.map(x=>btn(x.t,()=>go(r.id,x.id),x===p))));
  const done=av[p.id]||(av[p.id]={});
  const count=h('p'),bar=h('progress',{max:p.d.length||1});
  const update=()=>{const n=p.d.filter(l=>done[l.split('|')[0].trim()]).length;bar.value=n;count.textContent='Llevas '+n+' de '+p.d.length+' días'};
  const rows=p.d.map((l,i)=>{
-  const [t,u]=l.split('|').map(s=>s.trim());
-  const id='d'+i;
+  const [t,u]=l.split('|').map(s=>s.trim()), id='d'+i;
   const box=h('input',{type:'checkbox',id,checked:!!done[t],onchange:()=>{box.checked?done[t]=1:delete done[t];save('am_av',av);update()}});
   const link=u&&u.startsWith('https://')&&h('a',{href:u,target:'_blank',rel:'noopener',textContent:'Abrir recurso'});
   return h('li',{},h('b',{textContent:i+1}),h('label',{htmlFor:id},t,link&&h('br'),link),box);
  });
  update();
- app.append(h('h2',{textContent:p.t}),h('p',{textContent:p.n}),count,bar,h('ol',{},...rows),
-  h('footer',{},h('p',{textContent:'Tu avance se guarda solo en este navegador.'}),
-   h('p',{},'Los repasos sin ver notas y repartidos en varios días se basan en ',h('a',{href:'https://doi.org/10.1177/1529100612453266',target:'_blank',rel:'noopener',textContent:'Dunlosky et al. (2013)'}),'.')));
+ show(count,bar,h('ol',{},...rows),h('footer',{},h('p',{textContent:'Tu avance se guarda solo en este navegador.'}),
+  h('p',{},'Repasar sin ver notas y en días separados se basa en ',h('a',{href:'https://doi.org/10.1177/1529100612453266',target:'_blank',rel:'noopener',textContent:'Dunlosky et al. (2013)'}),'.')));
 }
+window.onhashchange=()=>{ed=null;msg='';render();scrollTo(0,0)};
 render();
 if(new URLSearchParams(location.search).has('editar')){owner=true;render()}
 </script>
