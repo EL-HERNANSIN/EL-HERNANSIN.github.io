@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aprendizaje Masivo</title>
+<meta name="description" content="Planes de estudio por rubro con avance diario, como una libreta de tareas. Incluye un plan de 30 días de software y datos con cursos gratis en México.">
+<style id="css">
+:root{--bg:#eef3ea;--ink:#173126;--line:#b9ccbf;--acc:#1f5fbf;--soft:#dde8dc;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12211a;--ink:#e3efe5;--line:#34503f;--acc:#8ab6ff;--soft:#1d3027;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#12211a;--ink:#e3efe5;--line:#34503f;--acc:#8ab6ff;--soft:#1d3027;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+#app{max-width:42rem;margin:auto;padding:1.25rem}
+h1,h2{font-family:Bitter,Georgia,serif;line-height:1.2;margin:.8em 0 .4em}
+a{color:var(--acc)}
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:6px;padding:.4rem .8rem;cursor:pointer}
+button.on{background:var(--ink);color:var(--bg)}
+progress{width:100%;accent-color:var(--acc)}
+ol{list-style:none;padding:0;border-top:2px solid var(--ink)}
+li{display:flex;gap:.7rem;align-items:flex-start;padding:.6rem 0;border-bottom:1px solid var(--line)}
+li b{width:1.8rem;text-align:right;border-right:3px double var(--line);padding-right:.3rem}
+li input{width:1.3rem;height:1.3rem;margin-top:.1rem;accent-color:var(--acc)}
+li label{flex:1}
+.ed{background:var(--soft);padding:1rem;border-radius:8px}
+.ed input,.ed textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.5rem;margin:.2rem 0 .8rem}
+footer{font-size:.85rem;margin-top:2rem}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@700&display=swap">
+</head>
+<body>
+<div id="app"></div>
+<script type="application/json" id="data">{"rubros":[{"id":"r1","n":"Software y datos","p":[{"id":"p1","t":"Software y datos en 30 días","n":"45 minutos al día. Necesitas: computadora, internet, Excel básico y una cuenta de Google. Costo: $0 MXN.","d":[
+"Instala VS Code, Python y DB Browser for SQLite; crea la carpeta de tu proyecto",
+"Terminal: muévete entre carpetas y crea archivos",
+"Git: crea un repositorio y haz tu primer commit (libro Pro Git, en español) | https://git-scm.com/book/es/v2",
+"Excel: limpia un archivo CSV (duplicados, vacíos y formatos)",
+"SQL: consulta columnas con SELECT (en inglés) | https://sqlbolt.com/",
+"SQL: filtra con WHERE y ordena con ORDER BY",
+"Repaso: repite los días 2 a 6 sin ver tus notas",
+"SQL: resume con GROUP BY, COUNT y SUM (video en español) | https://www.freecodecamp.org/espanol/news/aprende-sql-curso-desde-cero-en-espanol/",
+"SQL: une dos tablas con JOIN",
+"Diseña tablas de clientes, ventas y productos con un identificador único",
+"Crea esas tablas en SQLite con CREATE TABLE",
+"Importa un CSV a SQLite y revisa que cada columna tenga el tipo correcto",
+"Haz un respaldo de tu base y recupérala",
+"Repaso: escribe 5 consultas desde cero",
+"Python: variables y listas | https://docs.python.org/es/3/tutorial/",
+"Python: condiciones y ciclos",
+"Python: calcula el IVA de 16% de una lista de montos en pesos",
+"pandas: abre un CSV (en inglés) | https://www.kaggle.com/learn",
+"pandas: filtra y agrupa datos",
+"Consulta tu base SQLite desde Python",
+"Repaso: rehaz el cálculo del IVA y una consulta sin ayuda",
+"Escribe 3 pruebas para tu cálculo de IVA con assert",
+"Controla errores: archivo faltante y datos mal capturados",
+"Haz una gráfica de barras con matplotlib",
+"Proyecto: descarga negocios de tu municipio del DENUE y define 3 preguntas | https://inegi.org.mx/app/mapa/denue/",
+"Proyecto: limpia los datos y anota cada cambio",
+"Proyecto: cárgalos a SQLite y responde tus preguntas con SQL",
+"Proyecto: automatiza los pasos con Python y grafica",
+"Documentación: objetivo, fuente, pasos, resultados y límites en un README",
+"Repaso final: explica tu proyecto en 5 minutos y súbelo a GitHub"
+]}]}]}</script>
+<script id="js">
+const data=JSON.parse(document.getElementById('data').textContent);
+const app=document.getElementById('app');
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}};
+let av=load('am_av'),sel=load('am_sel'),owner=false,ed=null,msg='';
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){msg='Este navegador no está guardando tu avance.'}};
+const h=(t,a={},...c)=>{const e=Object.assign(document.createElement(t),a);e.append(...c.filter(x=>x!=null&&x!==false));return e};
+const btn=(t,f,on)=>h('button',{type:'button',textContent:t,onclick:f,className:on?'on':''});
+const uid=()=>'i'+Date.now().toString(36);
+function doc(d){
+ const head=['meta[charset]','meta[name=viewport]','title','meta[name="description"]'].map(s=>document.querySelector(s)?.outerHTML||'').join('');
+ return '<!doctype html><html lang="es-MX"><head>'+head+'<style id="css">'+document.getElementById('css').textContent+'</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@700&display=swap"></head><body><div id="app"></div><script type="application/json" id="data">'+JSON.stringify(d).replace(/</g,'\\u003c')+'<\/script><script id="js">'+document.getElementById('js').textContent+'<\/script></body></html>';
+}
+function publish(d){
+ const a=h('a',{href:URL.createObjectURL(new Blob([doc(d)],{type:'text/html'})),download:'index.html'});
+ document.body.append(a);a.click();a.remove();
+ data.rubros=d.rubros;ed=null;msg='Descargaste index.html. Súbelo a GitHub para que todos vean el cambio.';render();
+}
+function current(){
+ const r=data.rubros.find(x=>x.id===sel.r)||data.rubros[0];
+ return [r,r&&(r.p.find(x=>x.id===sel.p)||r.p[0])];
+}
+function go(r,p){sel={r,p};ed=null;msg='';save('am_sel',sel);render()}
+function editor(){
+ const field=(label,v,rows)=>{const i=h(rows?'textarea':'input',{value:v});if(rows)i.rows=rows;return [h('label',{},label,i),i]};
+ const [a,rn]=field('Rubro',ed.r.n),[b,pt]=field('Nombre del plan',ed.p.t),[c,pn]=field('Descripción',ed.p.n),[d,pd]=field('Un día por renglón. Para agregar enlace: tarea | https://…',ed.p.d.join('\n'),12);
+ const keep=()=>{ed.r.n=rn.value.trim()||'Sin nombre';ed.p.t=pt.value.trim()||'Plan sin nombre';ed.p.n=pn.value;ed.p.d=pd.value.split('\n').map(s=>s.trim()).filter(Boolean)};
+ let sure=false;
+ const del=btn('Borrar plan',()=>{
+  if(!sure){sure=true;del.textContent='Toca otra vez para borrar';return}
+  const D=structuredClone(data),r=D.rubros.find(x=>x.id===ed.r.id);
+  if(!r)return;
+  r.p=r.p.filter(x=>x.id!==ed.p.id);
+  D.rubros=D.rubros.filter(x=>x.p.length);
+  publish(D);
+ });
+ return h('div',{className:'ed'},a,b,c,d,h('div',{className:'tabs'},
+  btn('Guardar y descargar',()=>{
+   keep();const D=structuredClone(data);
+   let r=D.rubros.find(x=>x.id===ed.r.id);
+   if(!r){r={id:ed.r.id,p:[]};D.rubros.push(r)}
+   r.n=ed.r.n;
+   const i=r.p.findIndex(x=>x.id===ed.p.id);
+   i<0?r.p.push(ed.p):r.p[i]=ed.p;
+   sel={r:r.id,p:ed.p.id};save('am_sel',sel);publish(D);
+  },true),btn('Cancelar',()=>{ed=null;msg='';render()}),del));
+}
+function render(statusOnly){
+ if(statusOnly){const s=document.getElementById('st');if(s)s.textContent=msg;return}
+ const [r,p]=current();
+ app.replaceChildren(h('h1',{textContent:'Aprendizaje Masivo'}),h('p',{id:'st',role:'status',textContent:msg}));
+ app.append(h('nav',{className:'tabs'},...data.rubros.map(x=>btn(x.n,()=>go(x.id),x===r))));
+ const blank=()=>({id:uid(),t:'',n:'',d:[]});
+ if(owner&&!ed)app.append(h('div',{className:'tabs'},
+  p&&btn('Editar este plan',()=>{ed={r:{id:r.id,n:r.n},p:structuredClone(p)};render()}),
+  r&&btn('+ Plan',()=>{ed={r:{id:r.id,n:r.n},p:blank()};render()}),
+  btn('+ Rubro',()=>{ed={r:{id:'r'+uid(),n:''},p:blank()};render()})));
+ if(ed){app.append(editor());return}
+ if(!p){app.append(h('p',{textContent:'Todavía no hay planes.'}));return}
+ if(r.p.length>1)app.append(h('nav',{className:'tabs'},...r.p.map(x=>btn(x.t,()=>go(r.id,x.id),x===p))));
+ const done=av[p.id]||(av[p.id]={});
+ const count=h('p'),bar=h('progress',{max:p.d.length||1});
+ const update=()=>{const n=p.d.filter(l=>done[l.split('|')[0].trim()]).length;bar.value=n;count.textContent='Llevas '+n+' de '+p.d.length+' días'};
+ const rows=p.d.map((l,i)=>{
+  const [t,u]=l.split('|').map(s=>s.trim());
+  const id='d'+i;
+  const box=h('input',{type:'checkbox',id,checked:!!done[t],onchange:()=>{box.checked?done[t]=1:delete done[t];save('am_av',av);update()}});
+  const link=u&&u.startsWith('https://')&&h('a',{href:u,target:'_blank',rel:'noopener',textContent:'Abrir recurso'});
+  return h('li',{},h('b',{textContent:i+1}),h('label',{htmlFor:id},t,link&&h('br'),link),box);
+ });
+ update();
+ app.append(h('h2',{textContent:p.t}),h('p',{textContent:p.n}),count,bar,h('ol',{},...rows),
+  h('footer',{},h('p',{textContent:'Tu avance se guarda solo en este navegador.'}),
+   h('p',{},'Los repasos sin ver notas y repartidos en varios días se basan en ',h('a',{href:'https://doi.org/10.1177/1529100612453266',target:'_blank',rel:'noopener',textContent:'Dunlosky et al. (2013)'}),'.')));
+}
+render();
+if(new URLSearchParams(location.search).has('editar')){owner=true;render()}
+</script>
+</body>
+</html>
